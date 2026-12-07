@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#a51f2b">
+    <title>SmartTradition TN | Notre patrimoine</title>
+
+    <link rel="icon" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrvE0gYCmUbBbvNPGM65Iryg63XCI3vtmP4YJL7IM1MYq2pUmlmgUaAxY&s=10">
+    <style>
+        :root {
+            --red: #a51f2b;
+            --red-dark: #801722;
+            --cream: #f8f1e6;
+            --white: #fffdf8;
+            --gold: #c9a56a;
+            --gold-light: #e8c170;
+            --teal: #173b3d;
+            --text: #303b39;
+            --muted: #77736c;
+            --border: #e7d9c4;
+            --shadow: rgba(65, 45, 20, .08);
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            color: var(--text);
+            background: var(--cream);
+            font-family: "Segoe UI", Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        /* ============ EN-TÊTE ============ */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            min-height: 72px;
+            padding: 12px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            background: rgba(255, 253, 248, .97);
+            backdrop-filter: blur(8px);
+            border-bottom: 2px solid var(--gold);
+            box-shadow: 0 2px 12px var(--shadow);
+        }
+
+        .brand { display: flex; align-items: center; gap: 12px; }
+
+        .brand-logo {
+            width: 45px; 
+            height: 45px;
+            display: grid; 
+            place-items: center;
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+            background: var(--red); 
+            box-shadow: 0 0 0 3px var(--white), 0 0 0 4px var(--gold);
+            overflow: hidden; 
+        }
+
+        
+        .brand-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; 
+            display: block;
+        }
+
+        .brand h1 {
+            margin: 0; color: var(--red);
+            font-family: Georgia, serif; font-size: 22px;
+        }
+
+        .brand p {
+            margin: 3px 0 0; color: var(--muted);
+            font-size: 12px; font-style: italic;
+        }
+
+        nav { display: flex; gap: 22px; align-items: center; }
+
+        nav a {
+            color: var(--teal); font-size: 13px; font-weight: 600;
+            text-decoration: none; padding: 5px 3px;
+            border-bottom: 2px solid transparent; transition: .2s;
+        }
+
+        nav a:hover { color: var(--red); border-bottom-color: var(--gold); }
+
+        /* ============ BANNIÈRE ============ */
+        .hero {
+            position: relative;
+            width: calc(100% - 36px);
+            max-width: 1200px;
+            min-height: 400px;
+            margin: 24px auto;
+            display: flex; align-items: center;
+            overflow: hidden; border-radius: 18px;
+            background:
+                linear-gradient(90deg,
+                    rgba(28, 23, 18, .90),
+                    rgba(28, 23, 18, .60) 48%,
+                    rgba(28, 23, 18, .15)),
+                url('https://ccsav.ca/og/blog/mieux-connaitre-la-tunisie.jpg')
+                center 55% / cover no-repeat,
+                #75533b;
+            box-shadow: 0 12px 32px rgba(40, 25, 12, .18);
+            border: 3px solid var(--gold-light);
+        }
+
+        .hero::before, .hero::after {
+            content: "";
+            position: absolute;
+            width: 55px; height: 55px;
+            border: 2px solid var(--gold);
+            pointer-events: none;
+        }
+        .hero::before { top: 14px; left: 14px; border-right: 0; border-bottom: 0; }
+        .hero::after { bottom: 14px; right: 14px; border-left: 0; border-top: 0; }
+
+        .hero-content {
+            position: relative; max-width: 580px;
+            padding: 42px; color: white; z-index: 1;
+        }
+
+        .eyebrow {
+            color: var(--gold-light); font-size: 11px;
+            font-weight: 800; letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero h2 {
+            margin: 17px 0 12px;
+            font-family: Georgia, serif;
+            font-size: clamp(30px, 4.5vw, 48px);
+            line-height: 1.15;
+            text-shadow: 0 2px 12px rgba(0,0,0,.35);
+        }
+
+        .hero p {
+            max-width: 420px; color: #fff7e9;
+            font-size: 15px; line-height: 1.8; font-style: italic;
+        }
+
+        .gold-line {
+            width: 85px; height: 2px; margin: 20px 0;
+            background: linear-gradient(90deg, var(--gold) 0%, transparent 100%);
+        }
+
+        /* ============ BOUTONS ============ */
+        .button {
+            display: inline-flex; align-items: center; justify-content: center;
+            gap: 8px; min-height: 44px; padding: 11px 18px;
+            border: 1px solid transparent; border-radius: 9px;
+            font-family: inherit; font-size: 13px; font-weight: 700;
+            text-decoration: none; cursor: pointer; transition: .22s;
+        }
+
+        .button-red {
+            background: linear-gradient(135deg, var(--red), var(--red-dark));
+            color: white;
+            box-shadow: 0 4px 12px rgba(165, 31, 43, .3);
+        }
+        .button-red:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(165, 31, 43, .4);
+        }
+
+        .button-light {
+            background: #f5ebdc; border-color: var(--border); color: #513b2c;
+        }
+        .button-light:hover:not(:disabled) { background: #ead9bf; }
+
+        .button-close {
+            background: #f4e4e0; border-color: #e8c6c0; color: var(--red);
+        }
+        .button-close:hover:not(:disabled) { background: #ecd0ca; }
+
+        .button-gold {
+            background: linear-gradient(135deg, var(--gold), #b8860b);
+            color: white;
+            box-shadow: 0 4px 12px rgba(201, 165, 106, .35);
+        }
+        .button-gold:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(201, 165, 106, .45);
+        }
+
+        .button:disabled { opacity: .48; cursor: not-allowed; }
+
+        /* ============ CONTENU ============ */
+        main { width: min(1100px, calc(100% - 32px)); margin: auto; }
+
+        .section-title { margin: 42px 0 26px; text-align: center; }
+
+        .ornament { color: var(--gold); font-size: 22px; letter-spacing: 6px; }
+
+        .section-title h2 {
+            margin: 9px 0; color: var(--teal);
+            font-family: Georgia, serif;
+            font-size: clamp(24px, 3vw, 34px);
+        }
+
+        .section-title p {
+            margin: 8px 0 0; color: var(--muted);
+            font-size: 14px; line-height: 1.7; font-style: italic;
+        }
+
+        /* ============ GALERIE DES LIEUX ============ */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin: 18px 0 40px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 14px;
+            cursor: pointer;
+            aspect-ratio: 4/3;
+            border: 2px solid var(--border);
+            transition: .3s;
+            background: linear-gradient(135deg, #a51f2b, #801722);
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+            box-shadow: 0 12px 28px rgba(65, 45, 20, .18);
+        }
+
+        .gallery-item img {
+            width: 100%; height: 100%;
+            object-fit: cover; display: block;
+            transition: .5s;
+        }
+
+        .gallery-item:hover img { transform: scale(1.08); }
+
+        .gallery-caption {
+            position: absolute;
+            inset: auto 0 0 0;
+            padding: 20px 14px 14px;
+            background: linear-gradient(0deg, rgba(20,15,10,.94) 0%, rgba(20,15,10,.55) 65%, transparent 100%);
+            color: white;
+            font-family: Georgia, serif;
+            font-size: 17px;
+            font-weight: bold;
+            text-shadow: 0 1px 4px rgba(0,0,0,.5);
+            pointer-events: none;
+        }
+
+        .gallery-caption small {
+            display: block;
+            margin-top: 4px;
+            color: var(--gold-light);
+            font-size: 10px;
+            font-weight: normal;
+            font-style: italic;
+            letter-spacing: .8px;
+            text-transform: uppercase;
+        }
+
+        .gallery-caption .plus {
+            position: absolute;
+            top: -24px;
+            right: 0;
+            width: 28px;
+            height: 28px;
+            display: grid;
+            place-items: center;
+            background: rgba(201, 165, 106, .95);
+            color: var(--teal);
+            border-radius: 50%;
+            font-size: 16px;
+            font-weight: bold;
+            transition: .3s;
+            opacity: 0;
+        }
+
+        .gallery-item:hover .gallery-caption .plus { opacity: 1; }
+
+        /* ============ ZONE CAMÉRA ============ */
+        .camera-panel {
+            position: relative;
+            padding: 18px;
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            background: rgba(255, 253, 248, .9);
+            box-shadow: 0 8px 26px var(--shadow);
+        }
+
+        .camera-panel::before {
+            content: "✺";
+            position: absolute;
+            top: -14px; left: 50%;
+            transform: translateX(-50%);
+            background: var(--cream);
+            color: var(--gold);
+            padding: 0 12px; font-size: 20px;
+        }
+
+        .camera-screen {
+            position: relative;
+            width: 100%;
+            min-height: 340px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-radius: 12px;
+            background:
+                radial-gradient(circle at 50% 40%, rgba(201,165,106,.15), transparent 60%),
+                var(--teal);
+        }
+
+        #video {
+            display: none;
+            width: 100%;
+            max-height: 520px;
+            object-fit: contain;
+            background: #101a1b;
+        }
+
+        .camera-placeholder {
+            padding: 30px 15px;
+            color: #f9eee0;
+            text-align: center;
+            line-height: 1.8;
+        }
+
+        .camera-placeholder .camera-icon {
+            display: block; margin-bottom: 13px;
+            color: var(--gold-light); font-size: 56px;
+        }
+
+        .camera-placeholder h3 {
+            margin: 0 0 8px;
+            font-family: Georgia, serif;
+            font-size: 24px;
+        }
+
+        .camera-placeholder p {
+            margin: 0; color: #e1e8e3;
+            font-size: 13px; font-style: italic;
+        }
+
+        #canvas { display: none; }
+
+        .camera-actions {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px; margin-top: 14px;
+        }
+
+        .camera-actions button { width: 100%; }
+
+        .status {
+            min-height: 26px;
+            display: flex; align-items: center; gap: 9px;
+            margin: 14px 2px 0; padding: 8px 12px;
+            color: var(--muted); font-size: 12px; line-height: 1.6;
+            background: #fbf6ec; border-radius: 8px;
+            border-left: 3px solid var(--gold);
+        }
+
+        .status-dot {
+            width: 9px; height: 9px;
+            flex-shrink: 0; border-radius: 50%;
+            background: var(--gold);
+        }
+
+        .status.success { border-left-color: #43805b; background: #f3f6ec; }
+        .status.success .status-dot { background: #43805b; }
+
+        .status.error { color: var(--red); border-left-color: var(--red); background: #fdf0f0; }
+        .status.error .status-dot { background: var(--red); }
+
+        .status.loading .status-dot { animation: pulse 1s infinite; }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: .4; transform: scale(1.3); }
+        }
+
+        /* ============ RÉSULTAT ============ */
+        .result-card {
+            display: none;
+            margin-top: 22px;
+            padding: 26px;
+            border: 2px solid var(--gold);
+            border-radius: 14px;
+            background: linear-gradient(135deg, #fdf6e8, #f6eddf);
+            scroll-margin-top: 90px;
+        }
+
+        .result-card.visible { display: block; animation: appear .4s ease; }
+
+        @keyframes appear {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-label {
+            color: var(--red);
+            font-family: Georgia, serif;
+            font-size: 21px; font-weight: bold;
+        }
+
+        #label {
+            margin: 13px 0 8px;
+            color: var(--teal);
+            font-family: Georgia, serif;
+            font-size: 30px;
+        }
+
+        #confidence {
+            color: var(--muted); font-size: 13px; font-style: italic;
+        }
+
+        #result-description {
+            max-width: 750px; font-size: 14px; line-height: 1.8;
+        }
+
+        /* ============ FICHE LIEU ============ */
+        #place-details {
+            display: none;
+            position: relative;
+            margin: 28px 0 40px;
+            border-radius: 18px;
+            overflow: hidden;
+            background: var(--white);
+            border: 2px solid var(--gold);
+            box-shadow: 0 12px 36px rgba(65, 45, 20, .14);
+            scroll-margin-top: 90px;
+        }
+
+        #place-details.visible { display: block; animation: appear .5s ease; }
+
+        .place-hero {
+            position: relative;
+            height: 340px;
+            overflow: hidden;
+            background: var(--teal);
+        }
+
+        .place-hero img {
+            width: 100%; height: 100%;
+            object-fit: cover; display: block;
+        }
+
+        .place-hero::after {
+            content: "";
+            position: absolute; inset: 0;
+            background: linear-gradient(0deg, rgba(20,15,10,.92) 0%, rgba(20,15,10,.35) 50%, rgba(20,15,10,.15) 100%);
+        }
+
+        .place-hero-content {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            padding: 30px;
+            color: white;
+            z-index: 1;
+        }
+
+        .place-hero-content .place-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            background: rgba(201, 165, 106, .95);
+            color: var(--teal);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-radius: 20px;
+            margin-bottom: 12px;
+        }
+
+        .place-hero-content h2 {
+            margin: 0 0 8px;
+            font-family: Georgia, serif;
+            font-size: clamp(28px, 4vw, 40px);
+            text-shadow: 0 2px 10px rgba(0,0,0,.5);
+        }
+
+        .place-hero-content .place-location {
+            color: var(--gold-light);
+            font-size: 14px;
+            font-style: italic;
+            letter-spacing: .5px;
+        }
+
+        .place-close-btn {
+            position: absolute;
+            top: 18px; right: 18px;
+            width: 42px; height: 42px;
+            display: grid; place-items: center;
+            background: rgba(255, 255, 255, .95);
+            color: var(--red);
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 2;
+            transition: .2s;
+        }
+
+        .place-close-btn:hover {
+            background: var(--red);
+            color: white;
+            transform: rotate(90deg);
+        }
+
+        .place-body {
+            padding: 30px;
+        }
+
+        .place-intro {
+            font-size: 16px;
+            line-height: 1.9;
+            color: var(--text);
+            font-style: italic;
+            padding: 18px 22px;
+            margin: 0 0 25px;
+            border-left: 4px solid var(--gold);
+            background: #fdf8ee;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .place-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .place-card {
+            padding: 20px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: linear-gradient(135deg, #fcf8f0, #f8f0e0);
+        }
+
+        .place-card h3 {
+            margin: 0 0 10px;
+            color: var(--red);
+            font-family: Georgia, serif;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .place-card h3 .icon { font-size: 20px; }
+
+        .place-card p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .place-card.wide { grid-column: 1 / -1; }
+
+        .place-highlights {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .place-highlights span {
+            padding: 5px 12px;
+            background: var(--teal);
+            color: var(--gold-light);
+            font-size: 12px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        /* ============ CARTES PATRIMOINE ============ */
+        .heritage-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+            margin: 20px 0 35px;
+        }
+
+        .heritage-card {
+            display: flex; align-items: flex-start; gap: 14px;
+            padding: 22px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--white);
+            transition: .25s;
+        }
+
+        .heritage-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 22px var(--shadow);
+            border-color: var(--gold);
+        }
+
+        .heritage-icon {
+            width: 46px; height: 46px;
+            display: grid; place-items: center;
+            flex-shrink: 0; border-radius: 50%;
+            background: linear-gradient(135deg, var(--red), var(--red-dark));
+            color: #fff1d6; font-size: 22px;
+            box-shadow: 0 0 0 3px var(--white), 0 0 0 4px var(--gold-light);
+        }
+
+        .heritage-card h3 {
+            margin: 2px 0 8px; color: var(--teal);
+            font-family: Georgia, serif; font-size: 20px;
+        }
+
+        .heritage-card p {
+            margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7;
+        }
+
+        /* ============ FICHE OBJET ============ */
+        #article-details {
+            display: none;
+            position: relative;
+            margin: 24px 0 35px;
+            padding: 26px;
+            border: 2px solid var(--border);
+            border-radius: 14px;
+            background: var(--white);
+            scroll-margin-top: 90px;
+        }
+
+        #article-details.visible { display: block; animation: appear .4s ease; }
+
+        #article-details::before {
+            content: "✥";
+            position: absolute;
+            top: -15px; left: 50%;
+            transform: translateX(-50%);
+            background: var(--cream);
+            color: var(--gold);
+            padding: 0 14px; font-size: 22px;
+        }
+
+        .detail-heading small {
+            color: var(--red); font-size: 11px;
+            font-weight: 800; letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        #detail-title {
+            margin: 9px 0 20px; color: var(--teal);
+            font-family: Georgia, serif; font-size: 28px;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 13px;
+        }
+
+        .detail-card {
+            padding: 18px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: linear-gradient(135deg, #fcf8f0, #f8f0e0);
+        }
+
+        .detail-card h3 {
+            margin: 0 0 9px; color: var(--red); font-size: 14px;
+        }
+
+        .detail-card p {
+            margin: 0; color: var(--muted); font-size: 13px; line-height: 1.8;
+        }
+
+        .wide { grid-column: 1 / -1; }
+
+        /* ============ CITATION ============ */
+        .quote-section {
+            position: relative;
+            overflow: hidden;
+            margin: 40px 0;
+            padding: 40px 30px;
+            text-align: center;
+            border-radius: 14px;
+            color: white;
+            background: linear-gradient(135deg, var(--teal), #0d2426);
+        }
+
+        .quote-section::before,
+        .quote-section::after {
+            content: "❝";
+            position: absolute;
+            font-size: 110px;
+            color: rgba(201, 165, 106, .15);
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+        .quote-section::before { top: 10px; left: 20px; }
+        .quote-section::after { content: "❞"; bottom: -20px; right: 20px; }
+
+        .quote-section blockquote {
+            margin: 0;
+            font-family: Georgia, serif;
+            font-size: clamp(18px, 2.4vw, 24px);
+            font-style: italic;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        .quote-section cite {
+            display: block;
+            margin-top: 16px;
+            color: var(--gold-light);
+            font-size: 13px;
+            font-style: normal;
+            letter-spacing: 1px;
+        }
+
+        /* ============ PIED DE PAGE ============ */
+        footer {
+            margin-top: 40px;
+            padding: 30px 15px;
+            text-align: center;
+            color: #f8e7ce;
+            background: linear-gradient(135deg, #761820, #5a0d15);
+            border-top: 4px solid var(--gold);
+        }
+
+        footer .ornament { color: var(--gold); }
+
+        footer strong {
+            font-family: Georgia, serif;
+            font-size: 18px; letter-spacing: .5px;
+        }
+
+        footer p {
+            margin: 9px 0 0; color: #e8cbb0;
+            font-size: 12px; line-height: 1.7; font-style: italic;
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 900px) {
+            .gallery { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 650px) {
+            .navbar { min-height: 62px; padding: 9px 12px; gap: 8px; }
+            .brand { gap: 7px; }
+            .brand-logo { width: 36px; height: 36px; font-size: 22px; }
+            .brand h1 { font-size: 15px; }
+            .brand p { font-size: 10px; }
+            nav { gap: 12px; }
+            nav a { font-size: 11px; }
+
+            .hero {
+                width: calc(100% - 20px);
+                min-height: 280px;
+                margin-top: 12px;
+            }
+            .hero-content { padding: 24px; }
+            .hero h2 { font-size: 28px; }
+            .hero p { font-size: 13px; }
+
+            main { width: calc(100% - 22px); }
+            .section-title { margin-top: 30px; }
+            .section-title p { font-size: 12px; }
+
+            .gallery { gap: 10px; }
+            .gallery-caption { font-size: 14px; padding: 14px 10px 10px; }
+            .gallery-caption small { font-size: 9px; }
+
+            .camera-panel { padding: 11px; }
+            .camera-screen { min-height: 230px; }
+            .camera-actions { grid-template-columns: 1fr 1fr; gap: 8px; }
+            .button { padding: 10px 8px; font-size: 11px; }
+
+            .heritage-grid { gap: 9px; }
+            .heritage-card { display: block; padding: 14px; }
+            .heritage-icon { width: 38px; height: 38px; margin-bottom: 10px; font-size: 19px; }
+            .heritage-card h3 { font-size: 17px; }
+            .heritage-card p { font-size: 12px; }
+
+            .detail-grid { grid-template-columns: 1fr; }
+            .wide { grid-column: auto; }
+
+            .result-card, #article-details { padding: 16px; }
+            #label { font-size: 24px; }
+            #detail-title { font-size: 22px; }
+
+            .quote-section { padding: 30px 20px; }
+
+            .place-hero { height: 220px; }
+            .place-hero-content { padding: 18px; }
+            .place-hero-content h2 { font-size: 24px; }
+            .place-body { padding: 18px; }
+            .place-intro { font-size: 14px; padding: 14px 16px; }
+            .place-grid { grid-template-columns: 1fr; }
+            .place-card { padding: 15px; }
+            .place-card h3 { font-size: 15px; }
+            .place-card p { font-size: 13px; }
+            .place-close-btn { width: 36px; height: 36px; font-size: 17px; }
+        }
+
+        @media (max-width: 400px) {
+            .gallery { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrvE0gYCmUbBbvNPGM65Iryg63XCI3vtmP4YJL7IM1MYq2pUmlmgUaAxY&s=10" alt="Logo Tunisie">
+    </div>
+        <div>
+            <h1>SmartTradition TN</h1>
+            <p>L'âme de notre patrimoine</p>
+        </div>
+    </div>
+
+    <nav>
+        <a href="#accueil">⌂ Accueil</a>
+        <a href="#galerie">Lieux</a>
+        <a href="#decouverte">Découverte</a>
+        <a href="#patrimoine">Patrimoine</a>
+    </nav>
+</header>
+
+<section class="hero" id="accueil">
+    <div class="hero-content">
+        <div class="eyebrow">✦ Notre terre · Nos traditions ✦</div>
+        <h2>La beauté de la tradition tunisienne</h2>
+        <p>
+            Chaque objet raconte une histoire, chaque artisanat
+            garde la mémoire de nos ancêtres, de Carthage à Kairouan.
+        </p>
+        <div class="gold-line"></div>
+        <a class="button button-gold" href="#galerie">
+            Explorer nos lieux de patrimoine →
+        </a>
+    </div>
+</section>
+
+<main>
+
+    <!-- ============ GALERIE DES LIEUX ============ -->
+    <section id="galerie">
+        <div class="section-title">
+            <div class="ornament">— ✥ —</div>
+            <h2>Lieux de patrimoine tunisien</h2>
+            <p>Cliquez sur un lieu emblématique pour découvrir son histoire, son artisanat et ses trésors.</p>
+        </div>
+
+        <div class="gallery" id="gallery-container">
+            <div class="gallery-item" data-place="medina-tunis" role="button" tabindex="0">
+                <img src="https://guide-voyage-tunisie.com/wp-content/uploads/2023/08/tunis-old-medina5.webp"
+                     alt="Médina de Tunis"
+                     onerror="this.style.display='none'">
+                <div class="gallery-caption">
+                    Médina de Tunis
+                    <small>⌂ Capitale · Souks & artisanat</small>
+                    <span class="plus">+</span>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-place="kairouan" role="button" tabindex="0">
+                <img src="https://necvlggenujydiokngfg.supabase.co/storage/v1/object/public/nomadays-images/photos/7601506e-8e39-4ab7-ac03-f155a5b31fed/content/bc7a87be-12d9-4964-ad68-9f5b4ce75f86/8c975649-2962-4c1f-8732-60ab837b2239.jpg"
+                     alt="Kairouan"
+                     onerror="this.style.display='none'">
+                <div class="gallery-caption">
+                    Kairouan
+                    <small>⌂ Ville sainte · Tapis margoum</small>
+                    <span class="plus">+</span>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-place="sidi-bou-said" role="button" tabindex="0">
+                <img src="https://cdn.getyourguide.com/image/format=auto%2Cfit=crop%2Cgravity=auto%2Cquality=60%2Cwidth=400%2Cheight=265%2Cdpr=2/tour_img/cd192d0e99a1d06fa57adea532fd433011fc57d9deff851f8643fdf9e8bb8392.png"
+                     alt="Sidi Bou Saïd"
+                     onerror="this.style.display='none'">
+                <div class="gallery-caption">
+                    Sidi Bou Saïd
+                    <small>⌂ Village bleu & blanc</small>
+                    <span class="plus">+</span>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-place="djerba" role="button" tabindex="0">
+                <img src="https://images.daytrip.com/djerba1.jpg?w=2048&h=2048&auto=enhance&fit=cover"
+                     alt="Djerba"
+                     onerror="this.style.display='none'">
+                <div class="gallery-caption">
+                    Djerba
+                    <small>⌂ Île · Poterie & bijoux</small>
+                    <span class="plus">+</span>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-place="tozeur" role="button" tabindex="0">
+                <img src="https://www.ferretingoutthefun.com/wp-content/uploads/2024/03/20240217_112054-768x1024.jpg"
+                     alt="Tozeur"
+                     onerror="this.style.display='none'">
+                <div class="gallery-caption">
+                    Tozeur
+                    <small>⌂ Porte du désert · Vannerie</small>
+                    <span class="plus">+</span>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-place="nabeul" role="button" tabindex="0">
+                <img src="https://cdn.getyourguide.com/image/format=auto%2Cfit=crop%2Cgravity=auto%2Cquality=60%2Cwidth=375%2Cheight=375%2Cdpr=2/tour_img/f4428e3574173ff56c1c19a8e2449eb9e6ab1429a109f4af7743153577e62a4b.jpg"
+                     alt="Nabeul"
+                     onerror="this.style.display='none'">
+                <div class="gallery-caption">
+                    Nabeul
+                    <small>⌂ Cap Bon · Poterie & céramique</small>
+                    <span class="plus">+</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FICHE LIEU ============ -->
+    <section id="place-details" aria-live="polite">
+        <button class="place-close-btn" id="place-close" type="button" aria-label="Fermer la fiche">✕</button>
+
+        <div class="place-hero">
+            <img id="place-image" src="" alt="">
+            <div class="place-hero-content">
+                <span class="place-badge" id="place-badge">Lieu de patrimoine</span>
+                <h2 id="place-title">Titre du lieu</h2>
+                <div class="place-location" id="place-location">Localisation</div>
+            </div>
+        </div>
+
+        <div class="place-body">
+            <p class="place-intro" id="place-intro"></p>
+
+            <div class="place-grid">
+                <article class="place-card">
+                    <h3><span class="icon">📜</span> Histoire</h3>
+                    <p id="place-history"></p>
+                </article>
+
+                <article class="place-card">
+                    <h3><span class="icon">🎨</span> Artisanat & savoir-faire</h3>
+                    <p id="place-craft"></p>
+                </article>
+
+                <article class="place-card">
+                    <h3><span class="icon">🏛️</span> Monuments & sites</h3>
+                    <p id="place-monuments"></p>
+                </article>
+
+                <article class="place-card">
+                    <h3><span class="icon">🌿</span> Culture & traditions</h3>
+                    <p id="place-culture"></p>
+                </article>
+
+                <article class="place-card wide">
+                    <h3><span class="icon">✨</span> À ne pas manquer</h3>
+                    <p id="place-highlights-text"></p>
+                    <div class="place-highlights" id="place-highlights"></div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ ZONE CAMÉRA ============ -->
+    <section id="decouverte">
+        <div class="section-title">
+            <div class="ornament">— ✥ —</div>
+            <h2>À la découverte de nos traditions</h2>
+            <p>Présentez un objet traditionnel à la caméra pour révéler sa fiche culturelle.</p>
+        </div>
+
+        <div class="camera-panel">
+            <div class="camera-screen">
+                <div class="camera-placeholder" id="camera-placeholder">
+                    <span class="camera-icon">◎</span>
+                    <h3>Espace caméra</h3>
+                    <p>Votre objet sera présenté ici</p>
+                </div>
+                <video id="video" autoplay playsinline muted></video>
+            </div>
+
+            <canvas id="canvas"></canvas>
+
+            <div class="camera-actions">
+                <button class="button button-light" id="start" type="button">
+                    ◎ Ouvrir la caméra
+                </button>
+                <button class="button button-red" id="capture" type="button" disabled>
+                    ▣ Capturer et découvrir
+                </button>
+                <button class="button button-close" id="stop" type="button" disabled>
+                    ✕ Fermer la caméra
+                </button>
+                <button class="button button-light" id="reset" type="button">
+                    ↻ Recommencer
+                </button>
+            </div>
+
+            <div class="status" id="status" role="status" aria-live="polite">
+                <span class="status-dot"></span>
+                <span id="status-text">Prêt à découvrir notre patrimoine…</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="result-card" id="result" aria-live="polite">
+        <div class="result-label">✥ Votre découverte</div>
+        <h2 id="label">Objet reconnu</h2>
+        <p id="confidence">Votre découverte est prête.</p>
+        <div class="gold-line"></div>
+        <p id="result-description"></p>
+    </section>
+
+    <!-- ============ PATRIMOINE ============ -->
+    <section id="patrimoine">
+        <div class="section-title">
+            <div class="ornament">— ✥ —</div>
+            <h2>Un patrimoine millénaire</h2>
+            <p>Trois mille ans d'histoire tissés dans chaque fil, gravés dans chaque motif.</p>
+        </div>
+
+        <div class="heritage-grid">
+            <article class="heritage-card">
+                <div class="heritage-icon">♧</div>
+                <div>
+                    <h3>Histoire</h3>
+                    <p>De l’héritage millénaire de Carthage au patrimoine culturel de Kairouan, chaque objet raconte une histoire, témoigne d’une époque et perpétue les traditions tunisiennes.</p>
+                </div>
+            </article>
+
+            <article class="heritage-card">
+                <div class="heritage-icon">✿</div>
+                <div>
+                    <h3>Savoir-faire</h3>
+                    <p>Un patrimoine d’exception où tissage, broderie, poterie et travail du cuir se rencontrent pour faire vivre l’authenticité et la créativité de l’artisanat tunisien.</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- ============ CITATION ============ -->
+    <section class="quote-section">
+        <blockquote>
+            « Celui qui ne connaît pas son passé ne peut construire son avenir. »
+        </blockquote>
+        <cite>— Sagesse tunisienne —</cite>
+    </section>
+
+    <!-- ============ FICHE OBJET ============ -->
+    <section id="article-details">
+        <div class="detail-heading">
+            <small>✥ Un trésor de notre patrimoine</small>
+            <h2 id="detail-title">À la découverte de l'objet</h2>
+        </div>
+
+        <div class="detail-grid">
+            <article class="detail-card">
+                <h3>📜 Histoire</h3>
+                <p id="detail-history"></p>
+            </article>
+
+            <article class="detail-card">
+                <h3>🧵 Description</h3>
+                <p id="detail-description"></p>
+            </article>
+
+            <article class="detail-card">
+                <h3>🪡 Matières et fabrication</h3>
+                <p id="detail-materials"></p>
+            </article>
+
+            <article class="detail-card">
+                <h3>👘 Comment le porter ou l'utiliser</h3>
+                <p id="detail-usage"></p>
+            </article>
+
+            <article class="detail-card wide">
+                <h3>🌿 Sa place dans nos traditions</h3>
+                <p id="detail-culture"></p>
+            </article>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <div class="ornament">— ✥ —</div>
+    <strong>SmartTradition TN</strong>
+    <p>
+        Un hommage aux traditions, aux artisans<br>
+        et à la richesse intemporelle de la Tunisie.
+    </p>
+</footer>
+
+<script>
+/* =====================================================
+   TOUT LE CODE EST DANS DOMContentLoaded
+   pour garantir que le DOM est prêt avant exécution
+   ===================================================== */
+document.addEventListener("DOMContentLoaded", function () {
+
+    console.log("✅ SmartTradition TN chargé");
+
+    /* =====================================================
+       DONNÉES DES LIEUX
+       ===================================================== */
+    const places = {
+        "medina-tunis": {
+            title: "Médina de Tunis",
+            badge: "Patrimoine mondial UNESCO",
+            location: "Tunis, capitale de la Tunisie",
+            image: "https://images.unsplash.com/photo-1539020140153-e479b8c22e70?w=1200&q=80",
+            intro: "Cœur battant de la capitale, la Médina de Tunis est un labyrinthe vivant de ruelles, de souks colorés et de palais cachés. Classée au patrimoine mondial de l'UNESCO depuis 1979, elle conserve jalousement l'âme de la Tunisie ottomane et arabo-musulmane.",
+            history: "Fondée en 698 par les Omeyyades autour de la mosquée Zitouna, la Médina de Tunis a été tour à tour capitale de dynasties, carrefour commercial méditerranéen et centre intellectuel du Maghreb. Ses remparts, ses portes (Bab El Bhar, Bab Saadoun) et ses palais témoignent de plus de 13 siècles d'histoire.",
+            craft: "La Médina abrite encore aujourd'hui des artisans qui perpétuent des métiers millénaires : les souks El Attarine (parfums), El Berka (orfèvres), des Tapis, des Chéchias. On y trouve les dernières fabriques de chéchia traditionnelle, des dinandiers, des tisserands de soie et des parfumeurs.",
+            monuments: "La mosquée Zitouna (VIIIe siècle) est le cœur spirituel. À voir aussi : le Dar Ben Abdallah (musée des traditions), le palais Dar Hussein, les souks couverts, la kasbah, les fondouks (auberges médiévales) et les nombreuses zaouïas.",
+            culture: "La Médina vit au rythme du calendrier musulman : Ramadan, Aïd, Mawlid. Les cafés maures, les hammams et les fondouks perpétuent une convivialité ancienne. Les mariages traditionnels y résonnent encore de mezoued et de chants malouf.",
+            highlightsText: "Ne repartez pas sans avoir visité ces lieux incontournables :",
+            highlights: ["Mosquée Zitouna", "Souk El Attarine", "Souk des Chéchias", "Dar Ben Abdallah", "Café des Souks", "Bab El Bhar"]
+        },
+        "kairouan": {
+            title: "Kairouan",
+            badge: "Ville sainte · UNESCO",
+            location: "Centre de la Tunisie, région du Sahel",
+            image: "https://i.ytimg.com/vi/FnSUpixcsIM/maxresdefault.jpg",
+            intro: "Quatrième ville sainte de l'Islam, Kairouan est un trésor architectural et spirituel. Fondée en 670, elle est célèbre pour sa Grande Mosquée, ses tapis margoum et son artisanat du cuir.",
+            history: "Fondée par Oqba Ibn Nafi en 670, Kairouan fut la première capitale musulmane du Maghreb. Elle atteint son apogée sous les Aghlabides (IXe siècle), qui y construisent la Grande Mosquée et les bassins des Aghlabides. Inscrite à l'UNESCO depuis 1988.",
+            craft: "Kairouan est la capitale du tapis tunisien. Les margoums, tissés à la main en laine, arborent des motifs géométriques et des couleurs profondes transmis de mère en fille. La ville est aussi réputée pour ses makroudhs, son artisanat du cuir et ses nattes tressées.",
+            monuments: "La Grande Mosquée (Mosquée Oqba Ibn Nafi) est un chef-d'œuvre de l'art islamique. À voir : les bassins des Aghlabides, la zaouïa de Sidi Sahab (le Barbu), la mosquée des Trois Portes, les remparts et les souks de la médina.",
+            culture: "Kairouan est un haut lieu de pèlerinage : les Sept Portes et la visite des zaouïas attirent des fidèles du monde entier. La ville est aussi célèbre pour ses mariages traditionnels, sa musique soufie et sa gastronomie (makroudh, mloukhia).",
+            highlightsText: "Les incontournables de Kairouan :",
+            highlights: ["Grande Mosquée", "Bassins des Aghlabides", "Zaouïa Sidi Sahab", "Souk des tapis", "Makroudh traditionnel", "Mausolée Sidi Okba"]
+        },
+        "sidi-bou-said": {
+            title: "Sidi Bou Saïd",
+            badge: "Village d'artistes",
+            location: "Côte nord-est, près de Tunis",
+            image: "https://www.whattodotunisia.com/wp-content/uploads/2026/06/image-18.jpg",
+            intro: "Perché sur une falaise au-dessus de la Méditerranée, Sidi Bou Saïd est le village le plus photogénique de Tunisie. Ses maisons bleu et blanc, ses portes cloutées et ses cafés maures en font un lieu hors du temps.",
+            history: "Le village doit son nom au saint homme Abou Saïd El Baji (XIIIe siècle), dont le mausolée attire les pèlerins. Il devient au XXe siècle un refuge pour artistes et intellectuels. Les règles d'urbanisme imposent le bleu et le blanc depuis 1820.",
+            craft: "Sidi Bou Saïd est célèbre pour ses ateliers de peinture, de céramique et de bijoux. Le fameux café des Nattes perpétue une tradition de convivialité. Les artistes y vendent leurs toiles inspirées du village.",
+            monuments: "Le café des Nattes (XVIIIe siècle) est un monument à lui seul. À voir : le mausolée de Sidi Bou Saïd, la mosquée, les maisons aux portes bleues, les ruelles fleuries et les galeries d'art. Le phare offre une vue panoramique sur le golfe de Tunis.",
+            culture: "Sidi Bou Saïd est un lieu de rencontre entre Orient et Occident. Le village a inspiré de nombreux artistes : peintres, écrivains, musiciens. La tradition du café maure, de la musique malouf et de l'art de vivre méditerranéen y est particulièrement vivante.",
+            highlightsText: "À ne pas manquer à Sidi Bou Saïd :",
+            highlights: ["Café des Nattes", "Mausolée Sidi Bou Saïd", "Ruelles bleues", "Galerie d'art", "Vue sur le golfe", "Port de plaisance"]
+        },
+        "djerba": {
+            title: "Djerba",
+            badge: "L'île de rêve",
+            location: "Houmt Souk",
+            image: "https://t3.ftcdn.net/jpg/20/54/88/14/360_F_2054881498_UpiHlhIOHD1pWtNa5sPCVAj1BjuLWF1l.jpg",
+            intro: "Île légendaire des Lotophages, Djerba est un carrefour de civilisations. Ses plages, sa synagogue de la Ghriba, ses potiers et ses houchs en font une destination unique. Inscrite à l'UNESCO en 2023.",
+            history: "Habité depuis l'Antiquité, Djerba fut un comptoir phénicien, puis romain, byzantin et arabe. L'île a toujours été un lieu de tolérance religieuse, accueillant juifs, chrétiens et musulmans. Sa synagogue de la Ghriba en témoigne.",
+            craft: "Djerba est célèbre pour sa poterie de Guellala, ses tissages, ses bijoux en argent et sa vannerie. Les artisans y travaillent l'argile, le cuivre et le palmier nain. Le village de Guellala est le plus ancien centre de poterie de Tunisie.",
+            monuments: "La synagogue de la Ghriba est un haut lieu de pèlerinage juif. À voir : les houchs traditionnels, la mosquée des Étrangers, les ruines de Meninx, le village de Guellala, les marabouts et les plages de Sidi Mahrez.",
+            culture: "Djerba est un modèle de coexistence religieuse. Le pèlerinage de la Ghriba attire des juifs du monde entier. La musique et la danse traditionnelles (mezoued, stambali) rythment les mariages. La cuisine djerbienne est réputée.",
+            highlightsText: "Les trésors de Djerba :",
+            highlights: ["Synagogue de la Ghriba", "Village de Guellala", "Houchs traditionnels", "Plages de Sidi Mahrez", "Musée de Guellala", "Souk de Houmt Souk"]
+        },
+        "tozeur": {
+            title: "Tozeur",
+            badge: "Porte du désert",
+            location: "Sud-ouest tunisien, région du Djérid",
+            image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/17/f2/85/29/chott-el-jerid.jpg?w=1400&h=-1&s=1",
+            intro: "Oasis millénaire aux portes du Sahara, Tozeur est célèbre pour son architecture en briques jaunes, sa palmeraie et ses sources thermales. C'est le point de départ des excursions vers le désert.",
+            history: "Ancienne cité romaine (Thuzuros), Tozeur fut un carrefour caravanier sur la route de l'or et du sel. Elle a conservé son architecture traditionnelle en briques ocre, ses ruelles ombragées et son système d'irrigation millénaire.",
+            craft: "Tozeur est réputée pour sa vannerie (koffas, paniers, chapeaux), ses tissages en laine et en soie, ses bijoux et son artisanat du cuir. Les artisans travaillent le palmier nain, l'alfa et le cuir selon des techniques anciennes.",
+            monuments: "La vieille ville (Ouled El Hadef) avec ses ruelles et ses maisons à moucharabiehs est un musée à ciel ouvert. À voir : la palmeraie (250 000 palmiers), la source Ras El Aïoun, le musée Dar Cheraït, les oasis de montagne.",
+            culture: "Tozeur est un haut lieu de la musique soufie et du malouf. Le festival des oasis y est organisé chaque année. La cuisine locale (dattes Deglet Nour, pain cuit dans le sable) est réputée.",
+            highlightsText: "À découvrir à Tozeur et alentours :",
+            highlights: ["Palmeraie de Tozeur", "Oasis de Chebika", "Décors Star Wars", "Dar Cheraït", "Source Ras El Aïoun", "Dattes Deglet Nour"]
+        },
+        "nabeul": {
+            title: "Nabeul",
+            badge: "Capitale de la poterie",
+            location: "Cap Bon, nord-est de la Tunisie",
+            image: "https://images.trvl-media.com/localexpert/4733431/9853a016-82b7-4c3f-8766-ffc487b84852.jpg?impolicy=resizecrop&rw=1005&rh=565",
+            intro: "Nabeul est la capitale tunisienne de la céramique et de la poterie. Ses ateliers colorés, son marché aux épices et sa proximité avec les plages du Cap Bon en font une étape incontournable.",
+            history: "Ancienne cité romaine (Neapolis), Nabeul fut un important port commercial de l'Antiquité. La tradition de la poterie remonte à cette époque et s'est transmise de génération en génération.",
+            craft: "Nabeul est le premier centre de poterie et de céramique de Tunisie. Les ateliers produisent des assiettes, des tajines, des pichets et des objets décoratifs aux couleurs vives. On y travaille aussi la vannerie et la distillation de fleur d'oranger.",
+            monuments: "Le marché de Nabeul (souk) est un incontournable. À voir : les ateliers de poterie, la Grande Mosquée, les vestiges romains de Neapolis, la médina et les plages de la région.",
+            culture: "Nabeul vit au rythme de la distillation de la fleur d'oranger (mars-avril) et de la récolte des olives. Le festival de la poterie y est organisé chaque été. Les mariages traditionnels du Cap Bon sont célèbres pour leurs chants.",
+            highlightsText: "Les incontournables de Nabeul :",
+            highlights: ["Ateliers de poterie", "Marché aux épices", "Eau de fleur d'oranger", "Plages du Cap Bon", "Musée archéologique", "Festival de la poterie"]
+        }
+    };
+
+    /* =====================================================
+       DONNÉES DES OBJETS
+       ===================================================== */
+    const articles = {
+        chachia: {
+            title: "La chéchia tunisienne",
+            description: "La chéchia est un couvre-chef traditionnel rouge, reconnaissable à sa forme arrondie et à son aspect souple. Symbole d'élégance masculine, elle est devenue un emblème national.",
+            history: "La chéchia occupe une place importante dans l'histoire vestimentaire tunisienne. Sa fabrication et son commerce ont fait vivre des générations d'artisans.",
+            materials: "Elle est traditionnellement fabriquée à partir de laine de mouton travaillée, feutrée, teintée en rouge écarlate puis mise en forme à la main.",
+            usage: "Elle se porte sur la tête et peut accompagner une tenue traditionnelle ou certaines occasions festives.",
+            culture: "Symbole de savoir-faire et d'élégance, la chéchia témoigne de la transmission des métiers artisanaux tunisiens."
+        },
+        fouta: {
+            title: "La fouta tunisienne",
+            description: "La fouta est un tissu traditionnel léger, souvent reconnaissable à ses rayures et à ses franges.",
+            history: "La fouta, tissée notamment à Ksibet el-Médiouni et dans la région de Monastir, est un héritage transmis depuis des siècles.",
+            materials: "Elle est souvent réalisée en coton, parfois mêlée de soie.",
+            usage: "Elle peut servir de linge de bain, de tissu d'appoint ou d'accessoire textile.",
+            culture: "La fouta illustre la richesse du tissage traditionnel et la créativité des artisans tunisiens."
+        },
+        jebbahomme: {
+            title: "La jebba traditionnelle pour homme",
+            description: "La jebba est un vêtement traditionnel ample porté lors des fêtes et cérémonies.",
+            history: "La jebba fait partie du patrimoine vestimentaire tunisien. Sa coupe varie selon les régions et les époques.",
+            materials: "Elle peut être confectionnée en laine, en soie, en coton ou dans d'autres tissus adaptés.",
+            usage: "Elle se porte par-dessus d'autres vêtements et accompagne souvent une tenue traditionnelle complète.",
+            culture: "La jebba exprime l'élégance et la continuité des traditions vestimentaires tunisiennes."
+        },
+        jebbafemme: {
+            title: "La tenue traditionnelle féminine",
+            description: "Les tenues traditionnelles féminines tunisiennes se distinguent par leurs tissus, leurs coupes et leurs ornements.",
+            history: "Les vêtements varient selon les régions, les générations et les occasions.",
+            materials: "Selon le modèle, on retrouve du coton, de la soie, du velours, des broderies et différents ornements.",
+            usage: "Ces tenues sont notamment portées lors des mariages, des fêtes et des cérémonies.",
+            culture: "Elles mettent en valeur le travail des couturières, des brodeuses et des artisans."
+        },
+        margoum: {
+            title: "Le margoum tunisien",
+            description: "Le margoum est un tapis traditionnel apprécié pour ses motifs géométriques et ses couleurs expressives.",
+            history: "Le tissage des tapis constitue un artisanat important dans plusieurs régions de Tunisie, notamment à Kairouan.",
+            materials: "Il est souvent réalisé en laine, selon des techniques et des motifs qui varient d'une région à l'autre.",
+            usage: "Il peut servir de tapis décoratif ou de textile d'intérieur.",
+            culture: "Le margoum témoigne de la transmission du savoir-faire textile et de la créativité des artisans."
+        },
+        khlel: {
+            title: "Le khlel traditionnel",
+            description: "Le khlel est une fibule ou broche traditionnelle utilisée pour fixer un vêtement et le décorer.",
+            history: "Les accessoires de fixation et les bijoux occupent une place importante dans les tenues traditionnelles du Maghreb.",
+            materials: "Selon le modèle, il peut être travaillé dans un métal précieux et décoré de motifs gravés.",
+            usage: "Il peut maintenir un vêtement fermé ou compléter une tenue traditionnelle.",
+            culture: "Le khlel témoigne du savoir-faire des artisans bijoutiers et de l'importance des accessoires."
+        },
+        balgha: {
+            title: "La balgha tunisienne",
+            description: "La balgha est une chaussure traditionnelle souvent fabriquée en cuir et ouverte à l'arrière.",
+            history: "La fabrication de chaussures en cuir fait partie des métiers artisanaux présents dans les médinas tunisiennes.",
+            materials: "Elle est généralement réalisée en cuir de chèvre, de mouton ou de veau.",
+            usage: "Elle se porte au quotidien ou avec certaines tenues traditionnelles.",
+            culture: "La balgha représente le travail du cuir et le savoir-faire des artisans cordonniers."
+        },
+        pullfadhila: {
+            title: "Le pull Fadhila",
+            description: "Cette pièce vestimentaire représente un vêtement textile dont la coupe et les finitions dépendent du modèle.",
+            history: "Les vêtements du quotidien évoluent avec les usages, les saisons et les pratiques de confection.",
+            materials: "Selon le vêtement, il peut être réalisé en laine, en coton ou dans un mélange de fibres.",
+            usage: "Il se porte comme vêtement, selon sa coupe et la saison.",
+            culture: "Le patrimoine vestimentaire comprend également les vêtements du quotidien et les techniques de confection."
+        },
+        koffa: {
+            title: "La koffa tunisienne",
+            description: "La koffa est un panier traditionnel tressé utilisé pour transporter ou ranger différents objets.",
+            history: "Le tressage de fibres végétales est un savoir-faire ancien lié à la vie quotidienne et aux marchés.",
+            materials: "Elle peut être fabriquée à partir de fibres végétales telles que l'alfa ou le palmier nain.",
+            usage: "Elle sert à transporter des achats, des produits alimentaires ou des affaires personnelles.",
+            culture: "La koffa illustre l'ingéniosité des artisans et la valorisation des matériaux locaux."
+        },
+        dengri: {
+            title: "Le dengri tunisien",
+            description: "Le dengri est un vêtement populaire associé au travail et reconnaissable à son tissu robuste.",
+            history: "Le dengri est lié aux vêtements de travail et aux usages populaires.",
+            materials: "Il est généralement confectionné dans un tissu résistant, souvent en coton épais.",
+            usage: "Il se porte comme vêtement de travail ou comme pièce inspirée de l'habillement populaire.",
+            culture: "Le dengri témoigne de la vie quotidienne, des métiers et de l'évolution des vêtements populaires."
+        }
+    };
+
+    /* =====================================================
+       FONCTION : AFFICHER UNE FICHE LIEU
+       ===================================================== */
+    function showPlace(placeKey) {
+        console.log("📍 Ouverture du lieu :", placeKey);
+        const place = places[placeKey];
+
+        if (!place) {
+            console.warn("Lieu introuvable :", placeKey);
+            return;
+        }
+
+        // Remplir la fiche
+        const imgEl = document.getElementById("place-image");
+        if (imgEl) {
+            imgEl.src = place.image;
+            imgEl.alt = place.title;
+        }
+        document.getElementById("place-badge").textContent = place.badge;
+        document.getElementById("place-title").textContent = place.title;
+        document.getElementById("place-location").textContent = "📍 " + place.location;
+        document.getElementById("place-intro").textContent = place.intro;
+        document.getElementById("place-history").textContent = place.history;
+        document.getElementById("place-craft").textContent = place.craft;
+        document.getElementById("place-monuments").textContent = place.monuments;
+        document.getElementById("place-culture").textContent = place.culture;
+        document.getElementById("place-highlights-text").textContent = place.highlightsText;
+
+        // Étiquettes
+        const highlightsContainer = document.getElementById("place-highlights");
+        highlightsContainer.innerHTML = "";
+        place.highlights.forEach(h => {
+            const span = document.createElement("span");
+            span.textContent = h;
+            highlightsContainer.appendChild(span);
+        });
+
+        // Afficher la fiche
+        const placeBox = document.getElementById("place-details");
+        placeBox.classList.add("visible");
+
+        // Scroll vers la fiche
+        setTimeout(() => {
+            placeBox.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 80);
+    }
+
+    /* =====================================================
+       FERMER LA FICHE LIEU
+       ===================================================== */
+    function closePlace() {
+        document.getElementById("place-details").classList.remove("visible");
+        document.getElementById("galerie").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    /* =====================================================
+       ÉVÉNEMENT CLIC SUR LA GALERIE
+       → Utilisation de la délégation d'événements
+       ===================================================== */
+    const galleryContainer = document.getElementById("gallery-container");
+
+    if (galleryContainer) {
+        galleryContainer.addEventListener("click", function (e) {
+            // Chercher l'élément .gallery-item le plus proche
+            const item = e.target.closest(".gallery-item");
+            if (!item) return;
+
+            const placeKey = item.getAttribute("data-place");
+            console.log("🖱️ Clic sur :", placeKey);
+
+            if (placeKey) {
+                showPlace(placeKey);
+            }
+        });
+
+        // Support clavier (Entrée / Espace)
+        galleryContainer.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") {
+                const item = e.target.closest(".gallery-item");
+                if (!item) return;
+                e.preventDefault();
+                const placeKey = item.getAttribute("data-place");
+                if (placeKey) showPlace(placeKey);
+            }
+        });
+    } else {
+        console.error("❌ #gallery-container introuvable !");
+    }
+
+    /* =====================================================
+       BOUTON FERMER FICHE
+       ===================================================== */
+    const closeBtn = document.getElementById("place-close");
+    if (closeBtn) {
+        closeBtn.addEventListener("click", closePlace);
+    }
+
+    /* =====================================================
+       CAMÉRA
+       ===================================================== */
+    const video = document.getElementById("video");
+    const canvas = document.getElementById("canvas");
+    const context = canvas ? canvas.getContext("2d") : null;
+
+    const startButton = document.getElementById("start");
+    const captureButton = document.getElementById("capture");
+    const stopButton = document.getElementById("stop");
+    const resetButton = document.getElementById("reset");
+
+    const placeholder = document.getElementById("camera-placeholder");
+    const statusBox = document.getElementById("status");
+    const statusText = document.getElementById("status-text");
+
+    const resultBox = document.getElementById("result");
+    const labelElement = document.getElementById("label");
+    const confidenceElement = document.getElementById("confidence");
+    const resultDescription = document.getElementById("result-description");
+    const detailsBox = document.getElementById("article-details");
+
+    let cameraStream = null;
+    let isRecognizing = false;
+
+    function setStatus(message, type = "") {
+        if (!statusText || !statusBox) return;
+        statusText.textContent = message;
+        statusBox.className = "status";
+        if (type) statusBox.classList.add(type);
+    }
+
+    async function startCamera() {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            setStatus("La caméra nécessite localhost ou une connexion sécurisée.", "error");
+            return;
+        }
+        startButton.disabled = true;
+        setStatus("Ouverture de la caméra…", "loading");
+
+        try {
+            cameraStream = await navigator.mediaDevices.getUserMedia({
+                video: { facingMode: "environment", width: { ideal: 1280 }, height: { ideal: 720 } },
+                audio: false
+            });
+            video.srcObject = cameraStream;
+            await video.play();
+            video.style.display = "block";
+            placeholder.style.display = "none";
+            captureButton.disabled = false;
+            stopButton.disabled = false;
+            setStatus("Caméra prête. Présentez votre objet.", "success");
+        } catch (error) {
+            console.error("Erreur caméra :", error);
+            let message = "Impossible d'ouvrir la caméra.";
+            if (error.name === "NotAllowedError") message = "Autorisez l'accès à la caméra.";
+            else if (error.name === "NotFoundError") message = "Aucune caméra détectée.";
+            else if (error.name === "NotReadableError") message = "Caméra utilisée par une autre application.";
+            setStatus(message, "error");
+            startButton.disabled = false;
+        }
+    }
+
+    function stopCamera() {
+        if (cameraStream) {
+            cameraStream.getTracks().forEach(track => track.stop());
+            cameraStream = null;
+        }
+        video.pause();
+        video.srcObject = null;
+        video.style.display = "none";
+        placeholder.style.display = "block";
+        startButton.disabled = false;
+        captureButton.disabled = true;
+        stopButton.disabled = true;
+        setStatus("Caméra fermée.");
+    }
+
+    function showArticle(label) {
+        const key = String(label || "").toLowerCase().trim().replace(/\s+/g, "");
+        const article = articles[key];
+        if (!article) {
+            detailsBox.classList.remove("visible");
+            resultDescription.textContent = "La fiche culturelle détaillée sera ajoutée prochainement.";
+            return;
+        }
+        document.getElementById("detail-title").textContent = article.title;
+        document.getElementById("detail-history").textContent = article.history;
+        document.getElementById("detail-description").textContent = article.description;
+        document.getElementById("detail-materials").textContent = article.materials;
+        document.getElementById("detail-usage").textContent = article.usage;
+        document.getElementById("detail-culture").textContent = article.culture;
+        resultDescription.textContent = article.description;
+        detailsBox.classList.add("visible");
+    }
+
+    async function captureAndDiscover() {
+        if (!cameraStream || !video.videoWidth || isRecognizing) {
+            setStatus("Ouvrez d'abord la caméra.", "error");
+            return;
+        }
+        isRecognizing = true;
+        captureButton.disabled = true;
+        setStatus("Découverte en cours…", "loading");
+
+        try {
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            context.drawImage(video, 0, 0, canvas.width, canvas.height);
+            const image = canvas.toDataURL("image/jpeg", 0.9);
+
+            const response = await fetch("/predict", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ image: image })
+            });
+
+            let data;
+            try { data = await response.json(); }
+            catch { throw new Error("Réponse invalide du serveur."); }
+
+            if (!response.ok || data.error) throw new Error(data.error || "Reconnaissance échouée.");
+
+            const recognized = data.recognized !== false;
+            const label = data.label || "Objet non identifié";
+
+            resultBox.classList.add("visible");
+            labelElement.textContent = recognized ? label : "Objet non identifié";
+
+            if (data.confidence !== undefined && data.confidence !== null) {
+                let confidence = Number(data.confidence);
+                if (Number.isFinite(confidence)) {
+                    if (confidence <= 1) confidence *= 100;
+                    confidenceElement.textContent = "Niveau de confiance : " + confidence.toFixed(1) + " %";
+                } else {
+                    confidenceElement.textContent = "Votre découverte est prête.";
+                }
+            } else {
+                confidenceElement.textContent = "Votre découverte est prête.";
+            }
+
+            if (recognized) {
+                showArticle(label);
+                setStatus("Votre découverte est prête ! ✺", "success");
+            } else {
+                detailsBox.classList.remove("visible");
+                resultDescription.textContent = "Essayez avec un meilleur éclairage.";
+                setStatus("Objet non identifié.", "error");
+            }
+
+            resultBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        } catch (error) {
+            console.error("Erreur :", error);
+            setStatus("Erreur : " + (error.message || ""), "error");
+        } finally {
+            isRecognizing = false;
+            captureButton.disabled = !cameraStream;
+        }
+    }
+
+    function resetDiscovery() {
+        resultBox.classList.remove("visible");
+        detailsBox.classList.remove("visible");
+        labelElement.textContent = "Objet reconnu";
+        confidenceElement.textContent = "Votre découverte est prête.";
+        resultDescription.textContent = "";
+        canvas.width = 0;
+        canvas.height = 0;
+        captureButton.disabled = !cameraStream;
+        setStatus(cameraStream ? "Présentez un nouvel objet." : "Prêt à découvrir.");
+        document.getElementById("decouverte").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    if (startButton) startButton.addEventListener("click", startCamera);
+    if (stopButton) stopButton.addEventListener("click", stopCamera);
+    if (captureButton) captureButton.addEventListener("click", captureAndDiscover);
+    if (resetButton) resetButton.addEventListener("click", resetDiscovery);
+
+    window.addEventListener("pagehide", () => {
+        if (cameraStream) cameraStream.getTracks().forEach(track => track.stop());
+    });
+
+});
+</script>
+
+</body>
+</html>
