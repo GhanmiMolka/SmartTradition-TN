@@ -23,7 +23,7 @@ if not DATASET_DIR.exists():
 # 3. Charger les images : 80 % entraînement 
 train_ds = tf.keras.utils.image_dataset_from_directory(
     DATASET_DIR,
-    validation_split=0.8,
+    validation_split=0.2,
     subset="training",
     seed=SEED,
     image_size=IMAGE_SIZE,

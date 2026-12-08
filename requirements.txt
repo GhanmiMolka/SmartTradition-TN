@@ -1,0 +1,5 @@
+tensorflow
+Flask
+numpy
+Pillow
+paho-mqtt
